@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Kontrol di Atas Kapal | Teknika UHT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f7fb;
+            color: #1e2b3c;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #003366, #005a9c);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header h3 {
+            font-weight: 300;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .nav-container {
+            background-color: white;
+            border-radius: 50px;
+            padding: 15px 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+        }
+
+        .nav-menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 15px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #003366;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 30px;
+            transition: all 0.3s;
+            background-color: #f0f5ff;
+        }
+
+        .nav-menu a:hover {
+            background-color: #003366;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .week-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-left: 5px solid #005a9c;
+        }
+
+        .week-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,51,102,0.15);
+        }
+
+        .week-card h3 {
+            color: #003366;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .week-card p {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .btn-week {
+            display: inline-block;
+            background-color: #005a9c;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+
+        .btn-week:hover {
+            background-color: #003366;
+        }
+
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .section h2 {
+            color: #003366;
+            border-bottom: 3px solid #005a9c;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+            font-size: 2em;
+        }
+
+        .section h3 {
+            color: #005a9c;
+            margin: 25px 0 15px;
+        }
+
+        .section h4 {
+            color: #1e3c5c;
+            margin: 15px 0 10px;
+        }
+
+        .section ul, .section ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        .section li {
+            margin-bottom: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #005a9c;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f8ff;
+        }
+
+        .diagram-box {
+            background-color: #eef7ff;
+            border: 2px dashed #005a9c;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .diagram-box pre {
+            white-space: pre-wrap;
+            font-size: 1em;
+            line-height: 1.5;
+        }
+
+        .glossary-term {
+            font-weight: 600;
+            color: #003366;
+        }
+
+        .footer {
+            background-color: #003366;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            border-radius: 20px 20px 0 0;
+            margin-top: 40px;
+        }
+
+        .footer a {
+            color: #ffd966;
+            text-decoration: none;
+        }
+
+        .badge {
+            background-color: #ffc107;
+            color: #1e2b3c;
+            padding: 5px 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.9em;
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8em; }
+            .nav-menu a { padding: 5px 10px; font-size: 0.9em; }
+            .week-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>SISTEM KONTROL DI ATAS KAPAL</h1>
+            <h3>Untuk Taruna Program Studi Teknika (Ahli Teknik Tingkat III)</h3>
+            <p>Periode: 16 Minggu / 1 Semester | Semester IV</p>
+            <p>Dosen Pengampu & Penulis: <strong>Rafael Sukirno, CE</strong></p>
+            <p style="margin-top: 10px;">Mengacu pada STCW 2010 dan IMO Model Course 7.04</p>
+        </header>
+
+        <!-- Navigasi Cepat -->
+        <div class="nav-container">
+            <div class="nav-menu">
+                <a href="#minggu1">Minggu 1</a>
+                <a href="#minggu2">Minggu 2</a>
+                <a href="#minggu3">Minggu 3</a>
+                <a href="#minggu4">Minggu 4</a>
+                <a href="#minggu5">Minggu 5</a>
+                <a href="#minggu6">Minggu 6</a>
+                <a href="#minggu7">Minggu 7</a>
+                <a href="#minggu8">UTS</a>
+                <a href="#minggu9">Minggu 9</a>
+                <a href="#minggu10">Minggu 10</a>
+                <a href="#minggu11">Minggu 11</a>
+                <a href="#minggu12">Minggu 12</a>
+                <a href="#minggu13">Minggu 13</a>
+                <a href="#minggu14">Minggu 14</a>
+                <a href="#minggu15">Minggu 15</a>
+                <a href="#minggu16">UAS</a>
+                <a href="#glosarium">Glosarium</a>
+                <a href="#soal">Soal</a>
+                <a href="#praktikum">Praktikum</a>
+                <a href="#rps">RPS</a>
+                <a href="#pustaka">Pustaka</a>
+            </div>
+        </div>
+
+        <!-- Capaian Pembelajaran -->
+        <div class="section" id="cp">
+            <h2>Capaian Pembelajaran (CPMK)</h2>
+            <ul>
+                <li>Menjelaskan prinsip dasar sistem kontrol <em>open loop</em> dan <em>closed loop</em>.</li>
+                <li>Mengidentifikasi berbagai sensor, transmitter, dan aktuator yang digunakan di kapal.</li>
+                <li>Menganalisis karakteristik kontrol Proporsional, Integral, dan Derivatif (PID).</li>
+                <li>Mendiagnosis prinsip kerja sistem kontrol pada permesinan utama dan bantu.</li>
+                <li>Mengoperasikan dan merawat sistem kontrol dan pengaman pada sistem propulsi, listrik, dan kemudi.</li>
+                <li>Menginterpretasikan diagram kontrol dan memahami arsitektur sistem otomasi terpadu (<em>Integrated Automation System</em>).</li>
+            </ul>
+        </div>
+
+        <!-- Grid Minggu -->
+        <div class="week-grid">
+            <div class="week-card">
+                <h3>📘 Minggu 1</h3>
+                <p>Pengantar Sistem Kontrol & Instrumentasi Kapal</p>
+                <a href="#minggu1" class="btn-week">Detail</a>
+            </div>
+            <div class="week-card">
+                <h3>📗 Minggu 2</h3>
+                <p>Sensor Suhu, Tekanan, Level</p>
+                <a href="#minggu2" class="btn-week">Detail</a>
+            </div>
+            <div class="week-card">
+                <h3>📙 Minggu 3</h3>
+                <p>Sensor Aliran, Viskositas, Gas Buang</p>
+                <a href="#minggu3" class="btn-week">Detail</a>
+            </div>
+            <div class="week-card">
+                <h3>📕 Minggu 4</h3>
+                <p>Prinsip Kontrol PID</p>
+                <a href="#minggu4" class="btn-week">Detail</a>
+            </div>
+            <div class="week-card">
+                <h3>📘 Minggu 5</h3>
+                <p>Aktuator (Final Control Elements)</p>
+                <a href="#minggu5" class="btn-week">Detail</a>
+            </div>
+            <div class="week-card">
+                <h3>📗 Minggu 6</h3>
+                <p>Sistem Kontrol Mesin Induk</p>
+                <a href="#minggu6" class="btn-week">Detail</a>
+            </div>
+            <div class="week-card">
+                <h3>📙 Minggu 7</h3>
+                <p>Sistem Kontrol Boiler</p>
+                <a href="#minggu7" class="btn-week">Detail</a>
+            </div>
+            <div class="week-card">
+                <h3>📌 Minggu 8</h3>
+                <p>UJIAN TENGAH SEMESTER</p>
+                <a href="#minggu8" class="btn-week">Detail</a>
+            </div>
+            <div class="week-card">
+                <h3>📘 Minggu 9</h3>
+                <p>Sistem Kontrol Turbin Uap & Gas</p>
+                <a href="#minggu9" class="btn-week">Detail</a>
+            </div>
+            <div class="week-card">
+                <h3>📗 Minggu 10</h3>
+                <p>PMS & Distribusi Listrik</p>
+                <a href="#minggu10" class="btn-week">Detail</a>
+            </div>
+            <div class="week-card">
+                <h3>📙 Minggu 11</h3>
+                <p>Mesin Bantu (Purifier, Refrigerasi, Kompresor)</p>
+                <a href="#minggu11" class="btn-week">Detail</a>
+            </div>
+            <div class="week-card">
+                <h3>📕 Minggu 12</h3>
+                <p>Perlengkapan Dek (Steering Gear, Autopilot)</p>
+                <a href="#minggu12" class="btn-week">Detail</a>
+            </div>
+            <div class="week-card">
+                <h3>📘 Minggu 13</h3>
+                <p>BWTS & Pemantauan Polusi</p>
+                <a href="#minggu13" class="btn-week">Detail</a>
+            </div>
+            <div class="week-card">
+                <h3>📗 Minggu 14</h3>
+                <p>Sistem Alarm & Monitoring</p>
+                <a href="#minggu14" class="btn-week">Detail</a>
+            </div>
+            <div class="week-card">
+                <h3>📙 Minggu 15</h3>
+                <p>Sistem Terintegrasi & Jaringan Data</p>
+                <a href="#minggu15" class="btn-week">Detail</a>
+            </div>
+            <div class="week-card">
+                <h3>📌 Minggu 16</h3>
+                <p>UJIAN AKHIR SEMESTER</p>
+                <a href="#minggu16" class="btn-week">Detail</a>
+            </div>
+        </div>
+
+        <!-- ===== MATERI PER MINGGU ===== -->
+        <!-- Minggu 1 -->
+        <div id="minggu1" class="section">
+            <h2>MINGGU 1: PENGANTAR SISTEM KONTROL DAN INSTRUMENTASI KAPAL</h2>
+            <h3>Tujuan Pembelajaran</h3>
+            <ul>
+                <li>Menjelaskan definisi dan tujuan sistem kontrol di kapal.</li>
+                <li>Membedakan sistem kontrol open loop dan closed loop dengan contoh nyata.</li>
+                <li>Mengidentifikasi tiga elemen dasar sistem kontrol: Sensor, Controller, dan Actuator.</li>
+            </ul>
+            <h3>A. Definisi dan Tujuan Sistem Kontrol</h3>
+            <p><strong>Sistem kontrol</strong> adalah rangkaian komponen elektronik, mekanik, atau gabungan keduanya yang berfungsi mengatur, memerintah, atau mengendalikan suatu proses agar menghasilkan keluaran yang diinginkan.</p>
+            <p><strong>Mengapa di kapal?</strong> Karena sistem kontrol meningkatkan efisiensi (otomatisasi, penghematan BBM), keselamatan (alarm, shutdown otomatis sesuai SOLAS), dan kenyamanan (pengoperasian dari anjungan).</p>
+            <h3>B. Klasifikasi Sistem Kontrol</h3>
+            <ul>
+                <li><strong>Open Loop:</strong> Output tidak mempengaruhi aksi kontrol. Contoh: pompa transfer bahan bakar manual.</li>
+                <li><strong>Closed Loop:</strong> Output diukur dan dibandingkan dengan set point (umpan balik). Contoh: kontrol suhu jacket cooling water.</li>
+            </ul>
+            <h3>C. Tiga Elemen Dasar Sistem Kontrol (Closed Loop)</h3>
+            <ul>
+                <li><strong>Sensor (Mata):</strong> Mengukur besaran fisik (suhu, tekanan). Contoh: pressure switch, thermocouple.</li>
+                <li><strong>Controller (Otak):</strong> Menerima sinyal sensor, membandingkan dengan set point, menghitung aksi koreksi. Contoh: unit kontrol purifier.</li>
+                <li><strong>Actuator (Tangan):</strong> Melaksanakan perintah controller. Contoh: motor katup ballast, positioner.</li>
+            </ul>
+            <h3>Diagram Blok Sistem Closed Loop</h3>
+            <div class="diagram-box">
+                <pre>
+Set Point (80°C) ──► [Controller] ──► [Actuator] ──► [Proses] ──► Output (Suhu aktual)
+                      ▲                                       │
+                      └────────── [Sensor] ◄─────────────────┘
+                </pre>
+                <p><strong>Penjelasan:</strong> Sensor membaca output, mengirim sinyal umpan balik ke controller. Controller menghitung error dan mengoreksi aktuator.</p>
+            </div>
+            <h3>Tugas</h3>
+            <ol>
+                <li>Amati di sekitar kapal/lab, sebutkan contoh open loop dan closed loop lainnya.</li>
+                <li>Gambar diagram blok closed loop pada setrika listrik (elemen pemanas = aktuator, bimetal = sensor, set point suhu).</li>
+            </ol>
+        </div>
+
+        <!-- Minggu 2 -->
+        <div id="minggu2" class="section">
+            <h2>MINGGU 2: TEKNIK PENGUKURAN DAN SENSOR (1) - SUHU, TEKANAN, LEVEL</h2>
+            <h3>Sensor Suhu</h3>
+            <ul>
+                <li><strong>Termokopel:</strong> Dua logam berbeda, tegangan kecil sebanding suhu. Aplikasi: gas buang.</li>
+                <li><strong>RTD (Pt100):</strong> Hambatan naik linear terhadap suhu. Aplikasi: bearing, jacket water.</li>
+                <li><strong>Termistor:</strong> Semikonduktor, sensitif. Aplikasi: AC, proteksi motor.</li>
+            </ul>
+            <h3>Sensor Tekanan</h3>
+            <ul>
+                <li><strong>Pressure Switch:</strong> ON/OFF berdasarkan batas tekanan. Aplikasi: start/stop kompresor.</li>
+                <li><strong>Pressure Transmitter (4-20 mA):</strong> Mengubah tekanan jadi sinyal standar. Aplikasi: tekanan lumas, bahan bakar.</li>
+            </ul>
+            <h3>Sensor Level</h3>
+            <ul>
+                <li><strong>Float Switch:</strong> Pelampung mekanik. Aplikasi: alarm bilga.</li>
+                <li><strong>Differential Pressure Transmitter:</strong> Mengukur beda tekanan hidrostatis. Aplikasi: tangki ballast, bahan bakar.</li>
+            </ul>
+            <h3>Konsep Transmitter</h3>
+            <p>Mengubah sinyal sensor mentah menjadi sinyal industri standar (4-20 mA) agar bisa dibaca controller.</p>
+            <h3>Tugas</h3>
+            <ol>
+                <li>Tabel perbandingan Termokopel, RTD, Termistor.</li>
+                <li>Mengapa 4-20 mA lebih tahan noise daripada 0-10 V?</li>
+            </ol>
+        </div>
+
+        <!-- Minggu 3 -->
+        <div id="minggu3" class="section">
+            <h2>MINGGU 3: TEKNIK PENGUKURAN DAN SENSOR (2) - ALIRAN, VISKOSITAS, GAS BUANG</h2>
+            <h3>Flow Meter</h3>
+            <ul>
+                <li><strong>Turbine Flow Meter:</strong> Rotor berputar, frekuensi sebanding aliran. Aplikasi: bahan bakar.</li>
+                <li><strong>Magnetic Flow Meter:</strong> Untuk cairan konduktif (air). Aplikasi: ballast, air pendingin.</li>
+            </ul>
+            <h3>Viskositas</h3>
+            <p>Pengukuran kekentalan bahan bakar. <strong>Viscosimeter</strong> mengontrol pemanas agar viskositas sesuai (12-15 cSt) sebelum injector.</p>
+            <h3>Gas Analyzer</h3>
+            <ul>
+                <li><strong>Lambda Sensor (O2):</strong> Mengetahui rasio udara-bahan bakar.</li>
+                <li><strong>NOx/SOx Sensor:</strong> Untuk kepatuhan MARPOL Annex VI.</li>
+            </ul>
+            <h3>Tugas</h3>
+            <ol>
+                <li>Jelaskan mengapa viskositas lebih penting daripada suhu pada sistem bahan bakar.</li>
+                <li>Sebutkan flow meter yang cocok untuk bahan bakar dan untuk air laut, alasannya.</li>
+            </ol>
+        </div>
+
+        <!-- Minggu 4 -->
+        <div id="minggu4" class="section">
+            <h2>MINGGU 4: PRINSIP KONTROL PID</h2>
+            <h3>Aksi Kontrol Dasar</h3>
+            <ul>
+                <li><strong>On-Off:</strong> Dua kondisi, osilasi. Contoh: cooling room.</li>
+                <li><strong>Proporsional (P):</strong> Output = Kp × error. Ada offset.</li>
+                <li><strong>Integral (I):</strong> Menghilangkan offset, akumulasi error.</li>
+                <li><strong>Derivatif (D):</strong> Antisipasi perubahan, redaman.</li>
+            </ul>
+            <h3>Gabungan PID</h3>
+            <p>PID = P (cepat) + I (akurat) + D (stabil).</p>
+            <h3>Aplikasi: Jacket Cooling Water</h3>
+            <div class="diagram-box">
+                <pre>
+Set Point 80°C ──► [PID Controller] ──► [Katup Air Laut] ──► [Cooler] ──► Suhu Aktual
+                    ▲                                            │
+                    └─────────── [Sensor RTD] ◄──────────────────┘
+                </pre>
+            </div>
+            <h3>Tugas</h3>
+            <ol>
+                <li>Gambar grafik respons On-Off vs PID.</li>
+                <li>Sebutkan fungsi sensor, controller, actuator pada sistem jacket cooling.</li>
+            </ol>
+        </div>
+
+        <!-- Minggu 5 -->
+        <div id="minggu5" class="section">
+            <h2>MINGGU 5: AKTUATOR (FINAL CONTROL ELEMENTS)</h2>
+            <h3>Katup Kontrol</h3>
+            <ul>
+                <li>Globe valve: throttling presisi.</li>
+                <li>Butterfly valve: pipa besar, ballast.</li>
+                <li>Ball valve: on-off cepat.</li>
+            </ul>
+            <h3>Jenis Aktuator</h3>
+            <ul>
+                <li><strong>Pneumatik:</strong> Udara tekan, aman. Aplikasi: boiler, bahan bakar.</li>
+                <li><strong>Hidrolik:</strong> Gaya besar. Aplikasi: steering gear, windlass.</li>
+                <li><strong>Elektrik:</strong> Presisi, mudah. Aplikasi: ballast otomatis.</li>
+            </ul>
+            <h3>Positioner</h3>
+            <p>Memastikan posisi katup sesuai sinyal controller, mengatasi gesekan dan tekanan fluida.</p>
+            <h3>Tugas</h3>
+            <ol>
+                <li>Sebutkan tiga jenis aktuator dan dua contoh aplikasi masing-masing.</li>
+                <li>Mengapa steering gear lebih tepat menggunakan hidrolik?</li>
+            </ol>
+        </div>
+
+        <!-- Minggu 6 -->
+        <div id="minggu6" class="section">
+            <h2>MINGGU 6: SISTEM KONTROL PADA MESIN INDUK</h2>
+            <h3>Remote Control System</h3>
+            <p>Perintah dari anjungan (telegraph) → unit logika di ECR → aktuator fuel rack & reversing.</p>
+            <h3>Governor</h3>
+            <ul>
+                <li>Mekanik: bola sentrifugal.</li>
+                <li>Hidrolik: penguatan hidrolik.</li>
+                <li>Elektronik: sensor RPM + kontrol presisi.</li>
+            </ul>
+            <h3>Safety Interlock & Sequential Start</h3>
+            <p>Contoh interlock: turning gear terhubung? tekanan lumas cukup? Urutan start: udara start → bahan bakar → penambahan beban bertahap.</p>
+            <h3>Tugas</h3>
+            <ol>
+                <li>Perbedaan governor dan safety shutdown.</li>
+                <li>Contoh safety interlock paling kritis pada mesin induk.</li>
+            </ol>
+        </div>
+
+        <!-- Minggu 7 -->
+        <div id="minggu7" class="section">
+            <h2>MINGGU 7: SISTEM KONTROL BOILER</h2>
+            <h3>Kontrol Level Air Drum</h3>
+            <ul>
+                <li>Satu elemen: level saja.</li>
+                <li>Dua elemen: level + aliran uap.</li>
+                <li>Tiga elemen: level + aliran uap + aliran air umpan (paling stabil).</li>
+            </ul>
+            <h3>Kontrol Pembakaran</h3>
+            <p>Menjaga rasio udara-bahan bakar agar efisien dan tidak berasap. Saat beban naik, buka bahan bakar dulu, lalu udara.</p>
+            <h3>Kontrol Tekanan Uap</h3>
+            <p>Tekanan turun → burner kapasitas naik.</p>
+            <h3>Safety Interlocks</h3>
+            <ul>
+                <li>Low-low level trip</li>
+                <li>Flame failure</li>
+                <li>High steam pressure trip</li>
+                <li>Air flow switch (purge)</li>
+            </ul>
+            <h3>Tugas</h3>
+            <ol>
+                <li>Keunggulan kontrol tiga elemen.</li>
+                <li>Tiga pengaman boiler dan fungsinya.</li>
+            </ol>
+        </div>
+
+        <!-- Minggu 8 UTS -->
+        <div id="minggu8" class="section">
+            <h2>MINGGU 8: UJIAN TENGAH SEMESTER</h2>
+            <p><strong>Materi:</strong> Minggu 1-7.</p>
+            <p><strong>Bentuk:</strong> Pilihan ganda, esai singkat, studi kasus sederhana.</p>
+        </div>
+
+        <!-- Minggu 9 -->
+        <div id="minggu9" class="section">
+            <h2>MINGGU 9: SISTEM KONTROL TURBIN UAP DAN GAS</h2>
+            <h3>Kontrol Kecepatan Turbin Uap</h3>
+            <ul>
+                <li>Throttle governing: katup utama.</li>
+                <li>Nozzle governing: grup nozzle.</li>
+                <li>By-pass governing: beban di atas ekonomis.</li>
+            </ul>
+            <h3>Proteksi Turbin</h3>
+            <ul>
+                <li>Overspeed trip (110-115%)</li>
+                <li>Vibration monitoring</li>
+                <li>Thrust bearing monitoring</li>
+            </ul>
+            <h3>Turbin Gas</h3>
+            <ul>
+                <li>Fuel control unit</li>
+                <li>Variable inlet guide vanes</li>
+                <li>Surge protection</li>
+            </ul>
+            <h3>Tugas</h3>
+            <ol>
+                <li>Perbedaan governor dan overspeed trip.</li>
+                <li>Mengapa getaran sangat kritis pada turbin?</li>
+            </ol>
+        </div>
+
+        <!-- Minggu 10 -->
+        <div id="minggu10" class="section">
+            <h2>MINGGU 10: SISTEM KONTROL GENERATOR DAN DISTRIBUSI LISTRIK (PMS)</h2>
+            <h3>Power Management System (PMS)</h3>
+            <p>Mengelola genset agar efisien dan stabil.</p>
+            <h3>Auto Start/Stop Genset</h3>
+            <p>Jika beban >85% → start genset cadangan → sinkronisasi → load sharing. Jika beban turun, matikan genset.</p>
+            <h3>Auto-Synchronizing</h3>
+            <p>Syarat paralel: tegangan, frekuensi, fasa sama.</p>
+            <h3>Load Shedding</h3>
+            <p>Saat genset trip, beban non-prioritas dilepas untuk cegah blackout.</p>
+            <h3>Diagram Alur Auto-Start</h3>
+            <div class="diagram-box">
+                <pre>
+Mulai (Monitor Beban) → Baca beban total → Apakah beban >85%? 
+    ├─ Tidak → kembali ke awal
+    └─ Ya → Perintah Start Genset Cadangan → Tunggu stabil → Tegangan & frekuensi OK? 
+        ├─ Tidak → Alarm Gagal Start
+        └─ Ya → Auto-sync & tutup breaker → Load sharing → Selesai
+                </pre>
+            </div>
+            <h3>Tugas</h3>
+            <ol>
+                <li>Skenario PMS start genset cadangan.</li>
+                <li>Apa itu load shedding dan mengapa penting?</li>
+            </ol>
+        </div>
+
+        <!-- Minggu 11 -->
+        <div id="minggu11" class="section">
+            <h2>MINGGU 11: SISTEM KONTROL PADA MESIN BANTU LAINNYA</h2>
+            <h3>Oil Purifier</h3>
+            <ul>
+                <li>Self-desludging otomatis: hentikan suplai, buka bowl, buang kotoran, tutup.</li>
+                <li>Sensor suhu dan getaran.</li>
+            </ul>
+            <h3>Refrigerasi & AC</h3>
+            <ul>
+                <li>Thermostat, pressure switch (LP/HP), hot gas bypass.</li>
+            </ul>
+            <h3>Kompresor Udara</h3>
+            <ul>
+                <li>Auto start/stop dengan pressure switch.</li>
+                <li>Constant speed with unloader untuk kompresor besar.</li>
+            </ul>
+            <h3>Tugas</h3>
+            <ol>
+                <li>Urutan self-desludging.</li>
+                <li>Dua saklar pengaman refrigerasi.</li>
+            </ol>
+        </div>
+
+        <!-- Minggu 12 -->
+        <div id="minggu12" class="section">
+            <h2>MINGGU 12: SISTEM KONTROL PERLENGKAPAN DEK</h2>
+            <h3>Steering Gear</h3>
+            <ul>
+                <li>Non Follow-Up (NFU): manual, tidak ada umpan balik.</li>
+                <li>Follow-Up (FU): set sudut, otomatis berhenti.</li>
+            </ul>
+            <h3>Autopilot</h3>
+            <p>Input: set heading. Sensor: gyro. Controller: PID. Output: perintah rudder. Umpan balik: rudder angle sensor.</p>
+            <div class="diagram-box">
+                <pre>
+Set Heading 090° ──► [Autopilot] ──► [Control Valve] ──► [Power Pack] ──► [Silinder] ──► Rudder
+                    ▲                    │                                     │
+                    └─── [Gyro] ◄────────┴────────── [Rudder Angle Sensor] ◄──┘
+                </pre>
+            </div>
+            <h3>Windlass & Mooring Winch</h3>
+            <ul>
+                <li>Proteksi beban lebih (thermal overload, relief valve).</li>
+                <li>Constant tension pada mooring winch.</li>
+            </ul>
+            <h3>Tugas</h3>
+            <ol>
+                <li>Perbedaan FU dan NFU, kapan NFU digunakan?</li>
+                <li>Input dan output autopilot.</li>
+            </ol>
+        </div>
+
+        <!-- Minggu 13 -->
+        <div id="minggu13" class="section">
+            <h2>MINGGU 13: SISTEM PENGOLAHAN AIR BALLAST (BWTS) DAN PEMANTAUAN POLUSI</h2>
+            <h3>Ballast Water Treatment System</h3>
+            <ul>
+                <li>Metode UV: dosis UV diatur berdasarkan aliran dan kekeruhan.</li>
+                <li>Metode elektroklorinasi: arus listrik berdasarkan salinitas.</li>
+                <li>Data logging otomatis.</li>
+            </ul>
+            <h3>Oily Water Separator & 15 ppm Alarm</h3>
+            <ul>
+                <li>Oil Content Meter (prinsip light scattering).</li>
+                <li>Jika <15 ppm: buang laut; >15 ppm: tutup katup, sirkulasi balik, alarm.</li>
+                <li>Pencatatan otomatis ke Oil Record Book elektronik.</li>
+            </ul>
+            <h3>Tugas</h3>
+            <ol>
+                <li>Alur kontrol BWTS saat ballasting.</li>
+                <li>Aksi otomatis jika OCM mendeteksi 20 ppm.</li>
+            </ol>
+        </div>
+
+        <!-- Minggu 14 -->
+        <div id="minggu14" class="section">
+            <h2>MINGGU 14: SISTEM ALARM DAN MONITORING</h2>
+            <h3>Hierarki Alarm</h3>
+            <ul>
+                <li>Warning: parameter menyimpang, belum kritis.</li>
+                <li>Engine alarm: perlu perhatian segera.</li>
+                <li>Shut-down alarm: mesin berhenti otomatis.</li>
+            </ul>
+            <h3>Data Logging & Trending</h3>
+            <p>Merekam parameter, membantu troubleshooting dan predictive maintenance.</p>
+            <h3>CCR & IBS</h3>
+            <p>Centralized Control Room: semua informasi di satu ruang. Integrated Bridge System: navigasi, komunikasi, kontrol mesin terintegrasi di anjungan.</p>
+            <h3>Tugas</h3>
+            <ol>
+                <li>Perbedaan warning, engine alarm, shut-down (dengan contoh).</li>
+                <li>Mengapa trending lebih berguna daripada nilai sesaat?</li>
+            </ol>
+        </div>
+
+        <!-- Minggu 15 -->
+        <div id="minggu15" class="section">
+            <h2>MINGGU 15: SISTEM TERINTEGRASI DAN JARINGAN KOMUNIKASI DATA</h2>
+            <h3>PLC dan DCS</h3>
+            <p>PLC: komputer industri lokal. DCS: kontrol terdistribusi dengan banyak PLC terhubung jaringan.</p>
+            <h3>Protokol Komunikasi</h3>
+            <ul>
+                <li>Modbus: master-slave, sederhana.</li>
+                <li>OPC: penerjemah antar software.</li>
+                <li>Redundansi: jaringan ring untuk keandalan.</li>
+            </ul>
+            <h3>Cyber Security</h3>
+            <ul>
+                <li>Firewall, segmentasi jaringan, kontrol akses, update software.</li>
+            </ul>
+            <h3>Tugas</h3>
+            <ol>
+                <li>Keuntungan PLC terdistribusi vs satu komputer besar.</li>
+                <li>Pentingnya Modbus/OPC.</li>
+                <li>Contoh ancaman cyber.</li>
+            </ol>
+        </div>
+
+        <!-- Minggu 16 UAS -->
+        <div id="minggu16" class="section">
+            <h2>MINGGU 16: UJIAN AKHIR SEMESTER</h2>
+            <p><strong>Materi:</strong> Minggu 9-15, fokus analisis sistem terintegrasi dan troubleshooting.</p>
+            <p><strong>Bentuk:</strong> Studi kasus (misal blackout saat manuver), esai, analisis diagram.</p>
+        </div>
+
+        <!-- GLOSARIUM -->
+        <div id="glosarium" class="section">
+            <h2>GLOSARIUM ISTILAH TEKNIS</h2>
+            <table>
+                <tr><th>Istilah</th><th>Arti</th></tr>
+                <tr><td>Set point</td><td>Nilai acuan yang diinginkan</td></tr>
+                <tr><td>Feedback</td><td>Umpan balik</td></tr>
+                <tr><td>Actuator</td><td>Penggerak (katup, motor)</td></tr>
+                <tr><td>Controller</td><td>Pengendali</td></tr>
+                <tr><td>Transmitter</td><td>Pemancar sinyal (4-20 mA)</td></tr>
+                <tr><td>PID</td><td>Proporsional-Integral-Derivatif</td></tr>
+                <tr><td>PLC</td><td>Programmable Logic Controller</td></tr>
+                <tr><td>PMS</td><td>Power Management System</td></tr>
+                <tr><td>BWTS</td><td>Ballast Water Treatment System</td></tr>
+                <tr><td>OWS</td><td>Oily Water Separator</td></tr>
+                <tr><td>IBS</td><td>Integrated Bridge System</td></tr>
+            </table>
+        </div>
+
+        <!-- SOAL LATIHAN DAN STUDI KASUS -->
+        <div id="soal" class="section">
+            <h2>SOAL LATIHAN DAN STUDI KASUS PER MINGGU</h2>
+            <p><strong>Contoh soal pilihan ganda (Minggu 1):</strong></p>
+            <ol>
+                <li>Manakah yang termasuk sistem kontrol closed loop? <br> a. Pompa transfer manual b. Setrika dengan thermostat c. Timer lampu d. Saklar lampu</li>
+                <li>Elemen yang berfungsi sebagai 'mata' dalam sistem kontrol adalah... <br> a. Controller b. Actuator c. Sensor d. Set point</li>
+            </ol>
+            <p><strong>Studi kasus (Minggu 6):</strong> "Jika sensor tekanan minyak lumas pada mesin induk menunjukkan 0 bar padahal mesin hidup, apa langkah troubleshooting Anda? Sebutkan kemungkinan penyebab (sensor rusak, kabel putus, pompa mati) dan cara membedakannya."</p>
+            <p><strong>Kunci jawaban dan pembahasan tersedia di kelas.</strong></p>
+        </div>
+
+        <!-- PANDUAN PRAKTIKUM -->
+        <div id="praktikum" class="section">
+            <h2>PANDUAN PRAKTIKUM SEDERHANA</h2>
+            <ul>
+                <li><strong>Praktikum Minggu 4:</strong> Merangkai dan menguji karakteristik kontrol On-Off vs PID pada sistem pemanas sederhana (menggunakan Arduino atau simulator).</li>
+                <li><strong>Praktikum Minggu 10:</strong> Simulasi load shedding pada sistem kelistrikan kapal skala laboratorium (dengan beberapa lampu sebagai beban dan relay).</li>
+                <li><strong>Praktikum Minggu 12:</strong> Simulasi autopilot dan mode follow-up pada steering gear model (menggunakan motor servo dan potensiometer).</li>
+            </ul>
+        </div>
+
+        <!-- RENCANA PEMBELAJARAN SEMESTER (RPS) -->
+        <div id="rps" class="section">
+            <h2>RENCANA PEMBELAJARAN SEMESTER (RPS)</h2>
+            <p><strong>Mata Kuliah:</strong> Sistem Kontrol di Atas Kapal</p>
+            <p><strong>Kode:</strong> TKN 4204 | <strong>SKS:</strong> 3 | <strong>Semester:</strong> IV</p>
+            <p><strong>Capaian:</strong> Sesuai CPMK di atas.</p>
+            <p><strong>Metode:</strong> Ceramah, diskusi, simulasi, praktikum.</p>
+            <p><strong>Penilaian:</strong> Tugas (20%), Praktikum (20%), UTS (30%), UAS (30%).</p>
+            <p><strong>Jadwal 16 minggu:</strong> Sesuai materi di atas.</p>
+        </div>
+
+        <!-- DAFTAR PUSTAKA -->
+        <div id="pustaka" class="section">
+            <h2>DAFTAR PUSTAKA DAN REFERENSI</h2>
+            <ul>
+                <li>Handoyo, J.J. (2020). <em>Sistem Kontrol: Ahli Teknik Tingkat III dan Ahli Listrik Kapal (Edisi 2)</em>. EGC.</li>
+                <li>Handoyono, J.J. (2022). <em>Teknik kapal niaga : elemen sistem kontrol fase f</em>. Buku Maritim Djangkar.</li>
+                <li>Rachman, M.A & Alberto. (2020). <em>Implementasi Instrumen Kendali Di Atas Kapal</em>. LARISPA INDONESIA.</li>
+                <li>Gray, D. (1966). <em>Centralized and Automatic Controls in Ships</em>. Elsevier.</li>
+                <li>IMO. (2014). <em>Model Course 7.04: Officer in Charge of an Engineering Watch</em>.</li>
+                <li>Ogata, K. (2010). <em>Modern Control Engineering</em> (5th ed.). Pearson.</li>
+                <li>Jackson, L. (1979). <em>Reeds Vol. 10: Instrumentation and Control</em>.</li>
+                <li>Jakimčuk, A. (2012). <em>Ship Automation for Marine Engineers and ETOs</em>.</li>
+                <li>Dokuz Eylül University, Ordu University, University of Ljubljana (syllabus).</li>
+                <li>FactoryStudio, PT Pertamina Trans Kontinental (studi kasus).</li>
+            </ul>
+        </div>
+
+        <footer class="footer">
+            <p>© 2026 Rafael Sukirno, CE - Universitas Hang Tuah (UHT) | Program Studi Teknika</p>
+            <p>Materi ini dikembangkan untuk pembelajaran taruna semester IV. Dilarang memperbanyak tanpa izin.</p>
+            <p><a href="#top">Kembali ke atas</a></p>
+        </footer>
+    </div>
+</body>
+</html>
